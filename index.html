@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NASA Farm Navigators - Transform satellite data into farm-level insights and predictions">
+    <title>NASA Farm Navigators - From Space to Soil</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/616/616408.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero" class="hero" role="banner">
+        <div class="earth-animation"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">From Space to Soil</h1>
+            <p class="hero-subtitle">Turning NASA Data into Farm Decisions</p>
+            <p class="hero-description">Experience how satellite data powers the future of farming</p>
+            <div class="hero-cta">
+                <button class="cta-btn primary" onclick="scrollToSection('dashboard')" aria-label="Explore NASA Data Dashboard">Explore Data</button>
+                <button class="cta-btn secondary" onclick="scrollToSection('predictive')" aria-label="Navigate to Predictive Analytics">Predict Future</button>
+                <button class="cta-btn tertiary" onclick="startStoryMode()" aria-label="Start Interactive Story Mode">Run Story Mode</button>
+            </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <span>Scroll to Explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- NASA Data Dashboard -->
+    <section id="dashboard" class="dashboard">
+        <div class="container">
+            <h2 class="section-title">Interactive NASA Data Dashboard</h2>
+            <p class="section-subtitle">Real-time satellite insights from space to your farm</p>
+
+            <!-- Layer Toggle Controls -->
+            <div class="layer-controls" role="toolbar" aria-label="Data Layer Controls">
+                <button class="layer-btn active" data-layer="ndvi" aria-pressed="true" title="Normalized Difference Vegetation Index - measures plant health">
+                    <span class="layer-icon">🌱</span>
+                    NDVI
+                </button>
+                <button class="layer-btn" data-layer="moisture" aria-pressed="false" title="NASA SMAP Soil Moisture - tracks water content in soil">
+                    <span class="layer-icon">💧</span>
+                    Soil Moisture
+                </button>
+                <button class="layer-btn" data-layer="temp" aria-pressed="false" title="MODIS Surface Temperature - monitors land temperature">
+                    <span class="layer-icon">🌡️</span>
+                    Temperature
+                </button>
+                <button class="layer-btn" data-layer="rainfall" aria-pressed="false" title="GPM Rainfall Data - tracks precipitation patterns">
+                    <span class="layer-icon">🌧️</span>
+                    Rainfall
+                </button>
+            </div>
+
+            <!-- Data Visualization Grid -->
+            <div class="data-grid">
+                <div class="data-map-container">
+                    <canvas id="dataMap" width="600" height="400" aria-label="Interactive farm data visualization map"></canvas>
+                    <div id="mapTooltip" class="map-tooltip" role="tooltip" aria-live="polite"></div>
+                </div>
+
+                <div class="data-insights">
+                    <h3>Current Field Analysis</h3>
+                    <div class="insight-card" id="ndviInsight">
+                        <div class="insight-header">
+                            <span class="insight-icon">🌱</span>
+                            <span class="insight-label">Vegetation Health (NDVI)</span>
+                        </div>
+                        <div class="insight-value" id="ndviValue">0.72</div>
+                        <div class="insight-bar">
+                            <div class="insight-bar-fill" id="ndviBar" style="width: 72%"></div>
+                        </div>
+                        <p class="insight-description" id="ndviDesc">Healthy vegetation detected</p>
+                    </div>
+
+                    <div class="insight-card" id="moistureInsight">
+                        <div class="insight-header">
+                            <span class="insight-icon">💧</span>
+                            <span class="insight-label">Soil Moisture (SMAP)</span>
+                        </div>
+                        <div class="insight-value" id="moistureValue">34%</div>
+                        <div class="insight-bar">
+                            <div class="insight-bar-fill moisture" id="moistureBar" style="width: 34%"></div>
+                        </div>
+                        <p class="insight-description" id="moistureDesc">Moderate moisture levels</p>
+                    </div>
+
+                    <div class="insight-card" id="tempInsight">
+                        <div class="insight-header">
+                            <span class="insight-icon">🌡️</span>
+                            <span class="insight-label">Surface Temp (MODIS)</span>
+                        </div>
+                        <div class="insight-value" id="tempValue">28°C</div>
+                        <div class="insight-bar">
+                            <div class="insight-bar-fill temp" id="tempBar" style="width: 65%"></div>
+                        </div>
+                        <p class="insight-description" id="tempDesc">Optimal temperature range</p>
+                    </div>
+
+                    <div class="insight-card" id="rainfallInsight">
+                        <div class="insight-header">
+                            <span class="insight-icon">🌧️</span>
+                            <span class="insight-label">7-Day Rainfall (GPM)</span>
+                        </div>
+                        <canvas id="rainfallChart" width="280" height="80" aria-label="7-day rainfall trend chart"></canvas>
+                        <p class="insight-description" id="rainfallDesc">22mm total precipitation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-credits">
+                <p>Data sources: <a href="https://smap.jpl.nasa.gov/" target="_blank" rel="noopener">NASA SMAP</a> |
+                <a href="https://modis.gsfc.nasa.gov/" target="_blank" rel="noopener">MODIS</a> |
+                <a href="https://gpm.nasa.gov/" target="_blank" rel="noopener">GPM</a> |
+                <a href="https://landsat.gsfc.nasa.gov/" target="_blank" rel="noopener">Landsat</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Predictive Analytics Section -->
+    <section id="predictive" class="predictive">
+        <div class="container">
+            <h2 class="section-title">Predictive Analytics & Calculators</h2>
+            <p class="section-subtitle">Data-driven tools to forecast and optimize your farm</p>
+
+            <div class="calculators-grid">
+                <!-- Irrigation Predictor -->
+                <div class="calculator-card">
+                    <h3>💧 Irrigation Predictor</h3>
+                    <p class="calculator-desc">Calculate optimal irrigation timing using SMAP soil moisture and GPM rainfall forecasts</p>
+
+                    <div class="input-group">
+                        <label for="soilMoisture">Current Soil Moisture (%)</label>
+                        <input type="number" id="soilMoisture" min="0" max="100" value="34" aria-describedby="soilMoistureHelp">
+                        <small id="soilMoistureHelp">From NASA SMAP data</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="cropType">Crop Type</label>
+                        <select id="cropType">
+                            <option value="wheat">Wheat</option>
+                            <option value="corn">Corn</option>
+                            <option value="rice">Rice</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="soybean">Soybean</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="fieldSize">Field Size (hectares)</label>
+                        <input type="number" id="fieldSize" min="0.1" step="0.1" value="5" aria-describedby="fieldSizeHelp">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rainfallForecast">Forecasted Rainfall (mm/week)</label>
+                        <input type="number" id="rainfallForecast" min="0" step="0.1" value="15" aria-describedby="rainfallHelp">
+                        <small id="rainfallHelp">From GPM satellite predictions</small>
+                    </div>
+
+                    <button class="calc-btn" onclick="calculateIrrigation()" aria-label="Calculate irrigation schedule">Calculate</button>
+
+                    <div id="irrigationResult" class="calc-result" role="region" aria-live="polite"></div>
+                </div>
+
+                <!-- Yield Estimator -->
+                <div class="calculator-card">
+                    <h3>🌾 Yield Estimator</h3>
+                    <p class="calculator-desc">Predict crop yield using NDVI vegetation trends and climate data</p>
+
+                    <div class="input-group">
+                        <label for="ndviTrend">NDVI Trend (0-1)</label>
+                        <input type="number" id="ndviTrend" min="0" max="1" step="0.01" value="0.72" aria-describedby="ndviHelp">
+                        <small id="ndviHelp">From Landsat/Sentinel vegetation analysis</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="soilQuality">Soil Quality Rating (1-10)</label>
+                        <input type="number" id="soilQuality" min="1" max="10" value="7">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="rainfallAvg">Seasonal Rainfall Average (mm)</label>
+                        <input type="number" id="rainfallAvg" min="0" value="450" aria-describedby="rainfallAvgHelp">
+                        <small id="rainfallAvgHelp">From GPM historical data</small>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="yieldCropType">Crop Type</label>
+                        <select id="yieldCropType">
+                            <option value="wheat">Wheat</option>
+                            <option value="corn">Corn</option>
+                            <option value="rice">Rice</option>
+                            <option value="cotton">Cotton</option>
+                            <option value="soybean">Soybean</option>
+                        </select>
+                    </div>
+
+                    <button class="calc-btn" onclick="calculateYield()" aria-label="Estimate crop yield">Estimate Yield</button>
+
+                    <div id="yieldResult" class="calc-result" role="region" aria-live="polite"></div>
+                </div>
+
+                <!-- Drought Risk Calculator -->
+                <div class="calculator-card">
+                    <h3>⚠️ Drought Risk Index</h3>
+                    <p class="calculator-desc">Assess drought vulnerability using combined NDVI and SMAP anomaly detection</p>
+
+                    <div class="input-group">
+                        <label for="currentNDVI">Current NDVI</label>
+                        <input type="number" id="currentNDVI" min="0" max="1" step="0.01" value="0.72">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="historicalNDVI">Historical Average NDVI</label>
+                        <input type="number" id="historicalNDVI" min="0" max="1" step="0.01" value="0.78">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="currentMoisture">Current Soil Moisture (%)</label>
+                        <input type="number" id="currentMoisture" min="0" max="100" value="34">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="historicalMoisture">Historical Average Moisture (%)</label>
+                        <input type="number" id="historicalMoisture" min="0" max="100" value="45">
+                    </div>
+
+                    <button class="calc-btn" onclick="calculateDroughtRisk()" aria-label="Calculate drought risk">Calculate Risk</button>
+
+                    <div id="droughtResult" class="calc-result" role="region" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Recommendations Engine -->
+    <section id="recommendations" class="recommendations">
+        <div class="container">
+            <h2 class="section-title">Farm Navigator Score</h2>
+            <p class="section-subtitle">Comprehensive farm health assessment from space</p>
+
+            <div class="score-container">
+                <div class="score-display">
+                    <canvas id="scoreGauge" width="300" height="200" aria-label="Farm health score gauge"></canvas>
+                    <div class="score-value" id="scoreValue">76</div>
+                    <div class="score-label">Farm Health Score</div>
+                </div>
+
+                <div class="score-breakdown">
+                    <h3>Score Components</h3>
+                    <div class="score-item">
+                        <span class="score-item-label">NDVI Vegetation Trend</span>
+                        <div class="score-item-bar">
+                            <div class="score-item-fill" id="scoreNDVI" style="width: 72%"></div>
+                        </div>
+                        <span class="score-item-value" id="scoreNDVIVal">72%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-item-label">Soil Moisture Status</span>
+                        <div class="score-item-bar">
+                            <div class="score-item-fill" id="scoreMoisture" style="width: 68%"></div>
+                        </div>
+                        <span class="score-item-value" id="scoreMoistureVal">68%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-item-label">Temperature Optimality</span>
+                        <div class="score-item-bar">
+                            <div class="score-item-fill" id="scoreTemp" style="width: 85%"></div>
+                        </div>
+                        <span class="score-item-value" id="scoreTempVal">85%</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-item-label">Rainfall Adequacy</span>
+                        <div class="score-item-bar">
+                            <div class="score-item-fill" id="scoreRain" style="width: 78%"></div>
+                        </div>
+                        <span class="score-item-value" id="scoreRainVal">78%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation-summary" id="recommendationSummary">
+                <h3>Recommendations</h3>
+                <p>Score: 76 — Good. Maintain irrigation schedule. Expect moderate to high yield. Monitor NDVI for any vegetation stress signals.</p>
+            </div>
+
+            <button class="export-btn" onclick="exportReport()" aria-label="Download farm report">
+                📥 Export Personalized Report
+            </button>
+        </div>
+    </section>
+
+    <!-- Data Storytelling Mode -->
+    <section id="story" class="story-mode hidden">
+        <button class="close-story" onclick="closeStoryMode()" aria-label="Close story mode">×</button>
+        <div class="story-container">
+            <div class="story-step active" data-step="1">
+                <div class="story-visual space-view"></div>
+                <div class="story-content">
+                    <h2>Step 1: Detection from Space</h2>
+                    <p>NASA satellites orbiting Earth detect early drought signs in your region. SMAP sensors measure soil moisture anomalies, while MODIS tracks surface temperature increases.</p>
+                    <div class="story-data">
+                        <span>Soil Moisture: 28% (↓ 15%)</span>
+                        <span>Surface Temp: 32°C (↑ 4°C)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-step" data-step="2">
+                <div class="story-visual satellite-view"></div>
+                <div class="story-content">
+                    <h2>Step 2: Data Processing</h2>
+                    <p>Raw satellite data is processed through advanced algorithms. NDVI trends reveal declining vegetation health. Predictive models generate soil moisture alerts.</p>
+                    <div class="story-data">
+                        <span>NDVI: 0.58 (below threshold)</span>
+                        <span>Alert Level: High Risk</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-step" data-step="3">
+                <div class="story-visual farm-view"></div>
+                <div class="story-content">
+                    <h2>Step 3: Farmer Action</h2>
+                    <p>You receive actionable insights through Farm Navigators. Data shows critical irrigation window. You adjust irrigation schedule, targeting most vulnerable zones first.</p>
+                    <div class="story-data">
+                        <span>Action: Priority Irrigation</span>
+                        <span>Timing: Next 48 hours</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-step" data-step="4">
+                <div class="story-visual crop-view"></div>
+                <div class="story-content">
+                    <h2>Step 4: Measured Impact</h2>
+                    <p>Result: Crisis averted. Satellite data shows vegetation recovery. Your data-driven decision prevented yield loss while optimizing water use.</p>
+                    <div class="story-data success">
+                        <span>Water Saved: 25%</span>
+                        <span>Yield Gain: 10%</span>
+                        <span>ROI: $3,200</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-navigation">
+                <button class="story-nav-btn" id="prevBtn" onclick="previousStoryStep()" aria-label="Previous story step">← Previous</button>
+                <div class="story-dots" role="tablist" aria-label="Story progress">
+                    <button class="story-dot active" onclick="goToStoryStep(1)" role="tab" aria-label="Go to step 1"></button>
+                    <button class="story-dot" onclick="goToStoryStep(2)" role="tab" aria-label="Go to step 2"></button>
+                    <button class="story-dot" onclick="goToStoryStep(3)" role="tab" aria-label="Go to step 3"></button>
+                    <button class="story-dot" onclick="goToStoryStep(4)" role="tab" aria-label="Go to step 4"></button>
+                </div>
+                <button class="story-nav-btn" id="nextBtn" onclick="nextStoryStep()" aria-label="Next story step">Next →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Insights Section -->
+    <section id="insights" class="visual-insights">
+        <div class="container">
+            <h2 class="section-title">Data from Space in Action</h2>
+            <p class="section-subtitle">Global agricultural impact powered by NASA missions</p>
+
+            <div class="impact-stats">
+                <div class="stat-card">
+                    <div class="stat-value" data-target="42">0</div>
+                    <div class="stat-unit">Million</div>
+                    <div class="stat-label">Hectares Monitored Daily</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="28">0</div>
+                    <div class="stat-unit">%</div>
+                    <div class="stat-label">Average Water Savings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="156">0</div>
+                    <div class="stat-unit">Countries</div>
+                    <div class="stat-label">Using NASA Agricultural Data</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" data-target="3.2">0</div>
+                    <div class="stat-unit">Billion</div>
+                    <div class="stat-label">People Fed with Data Insights</div>
+                </div>
+            </div>
+
+            <div class="mission-cards">
+                <div class="mission-card">
+                    <div class="mission-icon">🛰️</div>
+                    <h3>SMAP Mission</h3>
+                    <p>Soil Moisture Active Passive satellite provides global soil moisture measurements every 2-3 days, critical for drought monitoring and irrigation planning.</p>
+                    <a href="https://smap.jpl.nasa.gov/" target="_blank" rel="noopener" class="mission-link">Learn More →</a>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">🌡️</div>
+                    <h3>MODIS Sensors</h3>
+                    <p>Moderate Resolution Imaging Spectroradiometer monitors land surface temperature and vegetation indices across the entire globe twice daily.</p>
+                    <a href="https://modis.gsfc.nasa.gov/" target="_blank" rel="noopener" class="mission-link">Learn More →</a>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">🌧️</div>
+                    <h3>GPM Mission</h3>
+                    <p>Global Precipitation Measurement provides next-generation observations of rain and snow worldwide every three hours for improved forecasting.</p>
+                    <a href="https://gpm.nasa.gov/" target="_blank" rel="noopener" class="mission-link">Learn More →</a>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">🌍</div>
+                    <h3>Landsat Program</h3>
+                    <p>The longest-running Earth observation program provides continuous satellite imagery since 1972, enabling long-term vegetation and land use analysis.</p>
+                    <a href="https://landsat.gsfc.nasa.gov/" target="_blank" rel="noopener" class="mission-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>NASA Farm Navigators</h3>
+                    <p>Transforming satellite data into actionable farm intelligence</p>
+                    <p class="tagline">From Space to Soil — Predict. Prevent. Prosper.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Data Sources</h4>
+                    <ul>
+                        <li><a href="https://smap.jpl.nasa.gov/" target="_blank" rel="noopener">NASA SMAP</a></li>
+                        <li><a href="https://modis.gsfc.nasa.gov/" target="_blank" rel="noopener">MODIS</a></li>
+                        <li><a href="https://gpm.nasa.gov/" target="_blank" rel="noopener">GPM</a></li>
+                        <li><a href="https://landsat.gsfc.nasa.gov/" target="_blank" rel="noopener">Landsat</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>Created for NASA Space Apps Challenge 2025</p>
+                    <p class="disclaimer">All data simulated for demonstration purposes. Powered by NASA Open Data initiatives.</p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 NASA Farm Navigators. Built with NASA Open Data.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
